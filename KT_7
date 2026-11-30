@@ -1,0 +1,158 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ConsoleApp12
+{
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Text;
+    using System.Threading.Tasks;
+
+    namespace ConsoleApp1
+    {
+        // Интерфейс для транспортных средств
+        interface IDrivable
+        {
+            void Drive();
+        }
+
+        abstract class Vehicle
+        {
+            protected string brand;
+            protected string model;
+            protected int year;
+
+            public Vehicle(string brand, string model, int year)
+            {
+                this.brand = brand;
+                this.model = model;
+                this.year = year;
+            }
+
+            public string Brand
+            {
+                get { return brand; }
+                set { brand = value; }
+            }
+
+            public string Model
+            {
+                get { return model; }
+                set { model = value; }
+            }
+
+            public int Year
+            {
+                get { return year; }
+                set { year = value; }
+            }
+
+            public abstract void StartEngine();
+
+            public virtual string GetInfo()
+            {
+                return $"Марка: {brand}, Модель: {model}, Год выпуска: {year}";
+            }
+        }
+
+        class Car : Vehicle, IDrivable
+        {
+            private int numberOfDoors;
+
+            public Car(string brand, string model, int year, int numberOfDoors)
+                : base(brand, model, year)
+            {
+                this.numberOfDoors = numberOfDoors;
+            }
+
+            public int NumberOfDoors
+            {
+                get { return numberOfDoors; }
+                set { numberOfDoors = value; }
+            }
+
+            public override void StartEngine()
+            {
+                Console.WriteLine("Двигатель автомобиля заведён");
+            }
+
+            public override string GetInfo()
+            {
+                return base.GetInfo() + $", Количество дверей: {numberOfDoors}";
+            }
+
+            public void Drive()
+            {
+                Console.WriteLine($"Автомобиль {brand} {model} едет по дороге");
+            }
+        }
+
+        class Motorcycle : Vehicle, IDrivable
+        {
+            private bool hasSidecar;
+
+            public Motorcycle(string brand, string model, int year, bool hasSidecar)
+                : base(brand, model, year)
+            {
+                this.hasSidecar = hasSidecar;
+            }
+
+            public bool HasSidecar
+            {
+                get { return hasSidecar; }
+                set { hasSidecar = value; }
+            }
+
+            public override void StartEngine()
+            {
+                Console.WriteLine("Двигатель мотоцикла заведён");
+            }
+
+            public override string GetInfo()
+            {
+                string sidecarInfo = hasSidecar ? "есть коляска" : "без коляски";
+                return base.GetInfo() + $", Коляска: {sidecarInfo}";
+            }
+
+            public void Drive()
+            {
+                Console.WriteLine($"Мотоцикл {brand} {model} едет по дороге");
+            }
+        }
+
+        class Program
+        {
+            static void Main(string[] args)
+            {
+                Car car1 = new Car("Toyota", "Camry", 2020, 4);
+                Car car2 = new Car("BMW", "X5", 2022, 5);
+                Motorcycle moto1 = new Motorcycle("Yamaha", "YZF-R1", 2021, false);
+                Motorcycle moto2 = new Motorcycle("Ural", "Gear Up", 2019, true);
+
+                Vehicle[] vehicles = { car1, car2, moto1, moto2 };
+
+                foreach (Vehicle v in vehicles)
+                {
+                    Console.WriteLine(v.GetInfo());
+                    v.StartEngine();
+                    Console.WriteLine();
+                }
+
+                Console.WriteLine("--- Использование интерфейса IDrivable ---");
+                IDrivable[] drivables = { car1, car2, moto1, moto2 };
+
+                foreach (IDrivable d in drivables)
+                {
+                    d.Drive();
+                }
+
+                Console.ReadLine(); 
+            }
+        }
+    }     
+    
+}
